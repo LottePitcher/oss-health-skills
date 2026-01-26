@@ -2,8 +2,8 @@
 
 $ErrorActionPreference = "Stop"
 
-$SkillsDir = Join-Path $env:USERPROFILE ".claude\skills"
-$ScriptsDir = Join-Path $env:USERPROFILE ".claude\skills\scripts"
+$SkillsDir = ".claude\skills"
+$ScriptsDir = ".claude\skills\scripts"
 $RepoUrl = "https://raw.githubusercontent.com/lottepitcher/oss-health-skills/main"
 
 # Create directories if they don't exist
@@ -57,4 +57,4 @@ foreach ($skill in $Skills) {
 }
 Write-Host ""
 Write-Host "Helper scripts installed to: $ScriptsDir"
-Write-Host "  Usage: node ~/.claude/skills/scripts/extract-sbom-repos.js <sbom-file>"
+Write-Host "  Usage: node .claude/skills/scripts/extract-sbom-repos.js <sbom-file>"

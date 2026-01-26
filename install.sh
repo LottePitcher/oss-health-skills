@@ -3,8 +3,8 @@
 
 set -e
 
-SKILLS_DIR="${HOME}/.claude/skills"
-SCRIPTS_DIR="${HOME}/.claude/skills/scripts"
+SKILLS_DIR=".claude/skills"
+SCRIPTS_DIR=".claude/skills/scripts"
 REPO_URL="https://raw.githubusercontent.com/lottepitcher/oss-health-skills/main"
 
 # Create directories if they don't exist
@@ -50,4 +50,4 @@ for skill in "${SKILLS[@]}"; do
 done
 echo ""
 echo "Helper scripts installed to: ${SCRIPTS_DIR}"
-echo "  Usage: node ~/.claude/skills/scripts/extract-sbom-repos.js <sbom-file>"
+echo "  Usage: node .claude/skills/scripts/extract-sbom-repos.js <sbom-file>"
