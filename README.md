@@ -7,13 +7,13 @@ A collection of shareable skills for [Claude Code](https://claude.ai/claude-code
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/claude-skills/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/lottepitcher/oss-health-skills/main/install.sh | bash
 ```
 
 ### Windows (PowerShell)
 
 ```powershell
-iwr -useb https://raw.githubusercontent.com/YOUR_USERNAME/claude-skills/main/install.ps1 | iex
+iwr -useb https://raw.githubusercontent.com/lottepitcher/oss-health-skills/main/install.ps1 | iex
 ```
 
 ### Manual Installation
