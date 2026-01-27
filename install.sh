@@ -1,53 +1,45 @@
 #!/bin/bash
-# Install Claude Code skills from this repository
+# Install Claude Code skills to ~/.claude/skills/ (available in all projects)
 
 set -e
 
-SKILLS_DIR=".claude/skills"
-SCRIPTS_DIR=".claude/skills/scripts"
-REPO_URL="https://raw.githubusercontent.com/lottepitcher/oss-health-skills/main"
+SKILLS_DIR="$HOME/.claude/skills"
+REPO_URL="https://raw.githubusercontent.com/LottePitcher/oss-health-skills/main"
 
-# Create directories if they don't exist
-mkdir -p "$SKILLS_DIR"
-mkdir -p "$SCRIPTS_DIR"
-
-# List of skills to install
+# Skills to install (directory-based structure)
 SKILLS=(
-  "dependency-funding-analysis.md"
-  "dependency-extractor.md"
-  "project-funding-profile.md"
+  "dependency-extractor"
+  "dependency-funding-analysis"
+  "project-funding-profile"
 )
 
-# List of helper scripts to install
-SCRIPTS=(
-  "extract-sbom-repos.js"
-)
-
-echo "Installing Claude Code skills..."
+echo "Installing Claude Code skills to $SKILLS_DIR"
+echo ""
 
 for skill in "${SKILLS[@]}"; do
-  echo "  - Installing $skill"
-  curl -fsSL "${REPO_URL}/skills/${skill}" -o "${SKILLS_DIR}/${skill}"
+  echo "Installing /$skill..."
+
+  # Create skill directory
+  mkdir -p "$SKILLS_DIR/$skill"
+
+  # Download SKILL.md
+  curl -fsSL "${REPO_URL}/skills/${skill}/SKILL.md" -o "$SKILLS_DIR/$skill/SKILL.md"
+
+  # Download scripts subdirectory if it exists (dependency-extractor has one)
+  if [ "$skill" = "dependency-extractor" ]; then
+    mkdir -p "$SKILLS_DIR/$skill/scripts"
+    curl -fsSL "${REPO_URL}/skills/${skill}/scripts/extract-sbom-repos.js" -o "$SKILLS_DIR/$skill/scripts/extract-sbom-repos.js"
+    echo "  - Installed helper script: extract-sbom-repos.js"
+  fi
 done
 
 echo ""
-echo "Installing helper scripts..."
-
-for script in "${SCRIPTS[@]}"; do
-  echo "  - Installing $script"
-  curl -fsSL "${REPO_URL}/scripts/${script}" -o "${SCRIPTS_DIR}/${script}"
-done
-
+echo "Done! Installed ${#SKILLS[@]} skill(s) to $SKILLS_DIR"
 echo ""
-echo "Done! Installed ${#SKILLS[@]} skill(s) and ${#SCRIPTS[@]} script(s)"
-echo ""
-echo "Skills directory: ${SKILLS_DIR}"
-echo ""
-echo "Available skills:"
+echo "Available commands:"
 for skill in "${SKILLS[@]}"; do
-  name="${skill%.md}"
-  echo "  /${name}"
+  echo "  /$skill"
 done
 echo ""
-echo "Helper scripts installed to: ${SCRIPTS_DIR}"
-echo "  Usage: node .claude/skills/scripts/extract-sbom-repos.js <sbom-file>"
+echo "These skills are now available in all your projects."
+echo "Start a new Claude Code session to use them."

@@ -1,60 +1,55 @@
-# Install Claude Code skills from this repository (Windows PowerShell)
+# Install Claude Code skills to ~/.claude/skills/ (available in all projects)
 
 $ErrorActionPreference = "Stop"
 
-$SkillsDir = ".claude\skills"
-$ScriptsDir = ".claude\skills\scripts"
-$RepoUrl = "https://raw.githubusercontent.com/lottepitcher/oss-health-skills/main"
+$SkillsDir = Join-Path $env:USERPROFILE ".claude\skills"
+$RepoUrl = "https://raw.githubusercontent.com/LottePitcher/oss-health-skills/main"
 
-# Create directories if they don't exist
-if (-not (Test-Path $SkillsDir)) {
-    New-Item -ItemType Directory -Path $SkillsDir -Force | Out-Null
-}
-if (-not (Test-Path $ScriptsDir)) {
-    New-Item -ItemType Directory -Path $ScriptsDir -Force | Out-Null
-}
-
-# List of skills to install
+# Skills to install (directory-based structure)
 $Skills = @(
-    "dependency-funding-analysis.md"
-    "dependency-extractor.md"
-    "project-funding-profile.md"
+    "dependency-extractor"
+    "dependency-funding-analysis"
+    "project-funding-profile"
 )
 
-# List of helper scripts to install
-$Scripts = @(
-    "extract-sbom-repos.js"
-)
-
-Write-Host "Installing Claude Code skills..."
+Write-Host "Installing Claude Code skills to $SkillsDir"
+Write-Host ""
 
 foreach ($skill in $Skills) {
-    Write-Host "  - Installing $skill"
-    $url = "$RepoUrl/skills/$skill"
-    $dest = Join-Path $SkillsDir $skill
+    Write-Host "Installing /$skill..."
+
+    # Create skill directory
+    $skillDir = Join-Path $SkillsDir $skill
+    if (-not (Test-Path $skillDir)) {
+        New-Item -ItemType Directory -Path $skillDir -Force | Out-Null
+    }
+
+    # Download SKILL.md
+    $url = "$RepoUrl/skills/$skill/SKILL.md"
+    $dest = Join-Path $skillDir "SKILL.md"
     Invoke-WebRequest -Uri $url -OutFile $dest -UseBasicParsing
+
+    # Download scripts subdirectory if it exists (dependency-extractor has one)
+    if ($skill -eq "dependency-extractor") {
+        $scriptsDir = Join-Path $skillDir "scripts"
+        if (-not (Test-Path $scriptsDir)) {
+            New-Item -ItemType Directory -Path $scriptsDir -Force | Out-Null
+        }
+
+        $scriptUrl = "$RepoUrl/skills/$skill/scripts/extract-sbom-repos.js"
+        $scriptDest = Join-Path $scriptsDir "extract-sbom-repos.js"
+        Invoke-WebRequest -Uri $scriptUrl -OutFile $scriptDest -UseBasicParsing
+        Write-Host "  - Installed helper script: extract-sbom-repos.js"
+    }
 }
 
 Write-Host ""
-Write-Host "Installing helper scripts..."
-
-foreach ($script in $Scripts) {
-    Write-Host "  - Installing $script"
-    $url = "$RepoUrl/scripts/$script"
-    $dest = Join-Path $ScriptsDir $script
-    Invoke-WebRequest -Uri $url -OutFile $dest -UseBasicParsing
-}
-
+Write-Host "Done! Installed $($Skills.Count) skill(s) to $SkillsDir"
 Write-Host ""
-Write-Host "Done! Installed $($Skills.Count) skill(s) and $($Scripts.Count) script(s)"
-Write-Host ""
-Write-Host "Skills directory: $SkillsDir"
-Write-Host ""
-Write-Host "Available skills:"
+Write-Host "Available commands:"
 foreach ($skill in $Skills) {
-    $name = $skill -replace '\.md$', ''
-    Write-Host "  /$name"
+    Write-Host "  /$skill"
 }
 Write-Host ""
-Write-Host "Helper scripts installed to: $ScriptsDir"
-Write-Host "  Usage: node .claude/skills/scripts/extract-sbom-repos.js <sbom-file>"
+Write-Host "These skills are now available in all your projects."
+Write-Host "Start a new Claude Code session to use them."
