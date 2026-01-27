@@ -1,3 +1,8 @@
+---
+name: dependency-extractor
+description: Extract dependencies from a project using SBOM tools and map them to GitHub repositories
+---
+
 # Dependency Extractor
 
 Extract dependencies from a project using SBOM (Software Bill of Materials) tools and map them to GitHub repositories.

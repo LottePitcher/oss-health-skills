@@ -1,3 +1,8 @@
+---
+name: project-funding-profile
+description: Generate a detailed funding profile for a single open source project, including maintainer analysis, funding status, health indicators, and how to support
+---
+
 # Project Funding Profile
 
 Generate a detailed funding profile for a single open source project, including maintainer analysis, funding status, health indicators, and how to support.

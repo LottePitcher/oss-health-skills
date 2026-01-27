@@ -1,3 +1,8 @@
+---
+name: dependency-funding-analysis
+description: Analyze open source dependencies to identify maintainers who may need financial support and are positioned to use it effectively
+---
+
 # Dependency Funding Analysis
 
 Analyze open source dependencies to identify maintainers who may need financial support and are positioned to use it effectively.
