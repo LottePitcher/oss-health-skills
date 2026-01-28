@@ -1,6 +1,6 @@
 # OSS Health Skills
 
-A collection of shareable skills for [Claude Code](https://claude.ai/claude-code).
+A collection of shareable skills for [Claude Code](https://claude.ai/claude-code) that attempt to analyse the 'health' of open-source projects and dependencies.
 
 ## Installation
 
@@ -62,18 +62,20 @@ Generate a detailed funding profile for spf13/cobra - maintainer analysis, bus f
 
 ### Slash Commands
 
-You can also invoke skills directly with slash commands:
+You can also invoke skills directly with slash commands, for example:
+
 - `/dependency-extractor ./my-project`
 - `/dependency-funding-analysis lodash/lodash, expressjs/express`
-- `/project-funding-profile spf13/cobra`
+- `/project-funding-profile {GitHubOrganisation}/{RepositoryName}`
 
 ## Contributing
 
 To add a new skill:
 
-1. Create a `.md` file in the `skills/` folder
-2. Add it to the `SKILLS` array in both `install.sh` and `install.ps1`
-3. Update this README
+1. Create a new folder in `skills/` with the name of the skill
+2. Create `SKILL.md` in that new folder
+3. Add it to the `SKILLS` array in both `install.sh` and `install.ps1`
+4. Update this README
 
 ## License
 
