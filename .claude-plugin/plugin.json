@@ -1,0 +1,21 @@
+{
+  "name": "oss-health-skills",
+  "description": "Analyze the health of open-source projects and dependencies - extract dependencies, analyze funding needs, and generate detailed funding profiles",
+  "version": "1.0.0",
+  "author": {
+    "name": "LottePitcher"
+  },
+  "homepage": "https://github.com/LottePitcher/oss-health-skills",
+  "repository": "https://github.com/LottePitcher/oss-health-skills",
+  "license": "MIT",
+  "keywords": [
+    "open-source",
+    "oss",
+    "health",
+    "funding",
+    "dependencies",
+    "sbom",
+    "maintainers",
+    "sponsors"
+  ]
+}
